@@ -1,0 +1,9 @@
+root = true
+
+[obj/**/aidl/*.cs]
+generated_code = true
+dotnet_diagnostic.CS0618.severity = none
+dotnet_diagnostic.CS8600.severity = none
+dotnet_diagnostic.CS8603.severity = none
+dotnet_diagnostic.CS8604.severity = none
+dotnet_diagnostic.CS8765.severity = none

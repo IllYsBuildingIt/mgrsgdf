@@ -1,0 +1,59 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0-android</TargetFramework>
+    <SupportedOSPlatformVersion>26</SupportedOSPlatformVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>MGRSGDF</RootNamespace>
+    <AssemblyName>MGRSGDF</AssemblyName>
+    <ApplicationId>com.mgrsgdf.app</ApplicationId>
+    <ApplicationTitle>My Game Runs So GodDamn Fast</ApplicationTitle>
+    <ApplicationVersion>1</ApplicationVersion>
+    <ApplicationDisplayVersion>1.0.0</ApplicationDisplayVersion>
+    <AndroidManifest>AndroidManifest.xml</AndroidManifest>
+    <RuntimeIdentifiers>android-arm;android-arm64;android-x86;android-x64</RuntimeIdentifiers>
+    <NoWarn>$(NoWarn);BG8403</NoWarn>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+    <AndroidLinkMode>Full</AndroidLinkMode>
+    <PublishTrimmed>true</PublishTrimmed>
+  </PropertyGroup>
+
+  <Import Project="signing/signing.props" Condition="Exists('signing/signing.props') and '$(Configuration)' == 'Release'" />
+
+  <ItemGroup>
+    <PackageReference Include="Xamarin.Google.Android.Material" Version="1.13.0.2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <AndroidInterfaceDescription Include="Aidl\IShellUserService.aidl" />
+    <AndroidJavaSource Update="Java\**\*.java" Bind="false" />
+    <AndroidLibrary Remove="Libs\**\*.aar" />
+    <AndroidLibrary Remove="Libs\**\*.jar" />
+    <AndroidLibrary Include="Libs\conscrypt-android-2.10.0.aar" Bind="false" Pack="false" />
+    <AndroidLibrary Include="Libs\shizuku-aidl-13.1.5.aar" Bind="true" Pack="false" />
+    <AndroidLibrary Include="Libs\shizuku-shared-13.1.5.aar" Bind="true" Pack="false" />
+    <AndroidLibrary Include="Libs\shizuku-api-13.1.5.aar" Bind="true" Pack="false" />
+    <AndroidLibrary Include="Libs\shizuku-provider-13.1.5.aar" Bind="true" Pack="false" />
+  </ItemGroup>
+
+  <Target Name="_ExcludeUnboundAarsFromClassParse" AfterTargets="AddLibraryJarsToBind">
+    <ItemGroup>
+      <InputJar Remove="$(IntermediateOutputPath)library_project_jars\conscrypt-android-*\classes.jar" />
+    </ItemGroup>
+  </Target>
+
+  <Target Name="_CopyCustomNamedReleaseApk" AfterTargets="Build" Condition="'$(Configuration)' == 'Release'">
+    <Copy
+        SourceFiles="$(OutputPath)$(ApplicationId)-Signed.apk"
+        DestinationFiles="$(OutputPath)My-Game-Runs-So-GodDamn-Fast.apk"
+        Condition="Exists('$(OutputPath)$(ApplicationId)-Signed.apk')"
+        OverwriteReadOnlyFiles="true" />
+    <Copy
+        SourceFiles="pc-tools/mgrsgdf-pc-boost.sh;pc-tools/mgrsgdf-pc-boost.bat;pc-tools/README.md"
+        DestinationFolder="$(OutputPath)"
+        OverwriteReadOnlyFiles="true" />
+  </Target>
+</Project>

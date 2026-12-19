@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <style name="Theme.MGRSGDF" parent="Theme.Material3.DayNight.NoActionBar">
+    <item name="colorPrimary">@color/mgrsgdf_primary</item>
+    <item name="colorOnPrimary">@color/mgrsgdf_on_primary</item>
+    <item name="colorPrimaryContainer">@color/mgrsgdf_primary_container</item>
+    <item name="colorOnPrimaryContainer">@color/mgrsgdf_on_primary_container</item>
+    <item name="colorSecondary">@color/mgrsgdf_secondary</item>
+    <item name="colorOnSecondary">@color/mgrsgdf_on_secondary</item>
+    <item name="colorSecondaryContainer">@color/mgrsgdf_secondary_container</item>
+    <item name="colorOnSecondaryContainer">@color/mgrsgdf_on_secondary_container</item>
+    <item name="colorTertiary">@color/mgrsgdf_tertiary</item>
+    <item name="colorOnTertiary">@color/mgrsgdf_on_tertiary</item>
+    <item name="colorTertiaryContainer">@color/mgrsgdf_tertiary_container</item>
+    <item name="colorOnTertiaryContainer">@color/mgrsgdf_on_tertiary_container</item>
+    <item name="android:colorBackground">@color/mgrsgdf_bg</item>
+    <item name="colorSurface">@color/mgrsgdf_surface</item>
+    <item name="colorSurfaceContainerLow">@color/mgrsgdf_surface_container_low</item>
+    <item name="colorSurfaceContainer">@color/mgrsgdf_surface_container</item>
+    <item name="colorSurfaceContainerHigh">@color/mgrsgdf_surface_container_high</item>
+    <item name="colorSurfaceVariant">@color/mgrsgdf_surface_variant</item>
+    <item name="colorOnSurface">@color/mgrsgdf_on_surface</item>
+    <item name="colorOnSurfaceVariant">@color/mgrsgdf_on_surface_variant</item>
+    <item name="colorOutline">@color/mgrsgdf_outline</item>
+    <item name="colorOutlineVariant">@color/mgrsgdf_outline_variant</item>
+    <item name="colorError">@color/mgrsgdf_error</item>
+    <item name="colorErrorContainer">@color/mgrsgdf_error_container</item>
+    <item name="colorOnErrorContainer">@color/mgrsgdf_on_error_container</item>
+  </style>
+</resources>
